@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 data/
 models/
-reports/
+reports/*
+!reports/*.png
 *.parquet
 .DS_Store
