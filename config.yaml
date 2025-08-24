@@ -1,0 +1,29 @@
+symbol: "BTC/USDT"
+exchange: "binance"
+timeframes: ["1h", "1d"]
+date:
+  since: "2021-01-01"
+  until: "2025-08-01"
+fees:
+  taker_bps: 5
+  slippage_bps: 2
+labels:
+  horizon_bars: 1
+  deadband_bps: 5
+cv:
+  n_splits: 5
+  min_train_bars: 2000
+  gap_bars: 24
+model:
+  name: "xgboost"   # options later: "logreg", "catboost", "lstm"
+  params:
+    xgboost:
+      n_estimators: 400
+      max_depth: 4
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+    logreg:
+      C: 1.0
+      max_iter: 500
